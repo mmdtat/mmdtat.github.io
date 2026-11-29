@@ -2661,6 +2661,7 @@ function populateFestivalForm(f) {
     if (document.getElementById('festOpenCallDesc')) document.getElementById('festOpenCallDesc').value = oc.desc || '';
     if (document.getElementById('festOpenCallBtnText')) document.getElementById('festOpenCallBtnText').value = oc.button_text || '';
     if (document.getElementById('festOpenCallBtnUrl')) document.getElementById('festOpenCallBtnUrl').value = oc.button_url || '';
+    if (document.getElementById('festOpenCallBanner')) document.getElementById('festOpenCallBanner').checked = oc.show_banner !== false;
 
     // Team & Partners
     const tp = f.team_partners || {};
@@ -3711,6 +3712,7 @@ if (festivalModalForm) {
         const openCallDesc = document.getElementById('festOpenCallDesc')?.value.trim() || '';
         const openCallBtnText = document.getElementById('festOpenCallBtnText')?.value.trim() || '';
         const openCallBtnUrl = document.getElementById('festOpenCallBtnUrl')?.value.trim() || '';
+        const openCallShowBanner = document.getElementById('festOpenCallBanner')?.checked !== false;
 
         // Team & Partners
         const team = [];
@@ -3816,7 +3818,8 @@ if (festivalModalForm) {
                 subtitle: openCallSubtitle,
                 desc: openCallDesc,
                 button_text: openCallBtnText,
-                button_url: openCallBtnUrl
+                button_url: openCallBtnUrl,
+                show_banner: openCallShowBanner
             },
             team_partners: {
                 team,

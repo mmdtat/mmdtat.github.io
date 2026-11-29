@@ -1396,6 +1396,17 @@ ${galleryTabHtml}
                 <p>${conclusion.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>
             </div>` : ''}
 
+            ${(hasOpenCall && oc.show_banner !== false) ? `
+            <div style="margin-top: 40px; border: 1px solid var(--border); border-left: 4px solid var(--accent, #111); padding: 28px 32px; background: var(--bg-off);">
+                <span class="section-tag">${oc.subtitle || 'Open Call'}</span>
+                <h3 style="margin: 8px 0 12px; font-size: 1.35rem;">${oc.title || 'Open Call'}</h3>
+                ${oc.desc ? `<p style="max-width: 780px; line-height: 1.65; margin-bottom: 18px;">${oc.desc.split(/\n\s*\n/)[0].replace(/\n/g, '<br>')}</p>` : ''}
+                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                    <a href="#festTabsAnchor" onclick="switchFestivalTab('opencall', true); return false;" class="buy-button" style="display:inline-block; margin-top:0 !important;">Read More &amp; Apply &rarr;</a>
+                    ${oc.button_url ? `<a href="${/^https?:\/\//i.test(oc.button_url) ? oc.button_url : `https://${oc.button_url}`}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="display:inline-flex; align-items:center; padding:10px 18px; border:1px solid var(--border); border-radius:4px; text-decoration:none; font-size:0.9rem;">${oc.button_text || 'Application Form →'}</a>` : ''}
+                </div>
+            </div>` : ''}
+
             <!-- Explore Section Grid -->
             <div style="margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--border);">
                 <span class="section-tag">Explore the Festival</span>
