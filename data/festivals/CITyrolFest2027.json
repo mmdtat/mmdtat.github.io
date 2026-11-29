@@ -272,9 +272,36 @@
     ]
   },
   "venue_food": {
+    "venues": [
+      {
+        "name": "Künstlerhaus Büchsenhausen",
+        "address": "Weiherburggasse 13, 6020 Innsbruck, Austria",
+        "map_url": "",
+        "desc": "Located on the slope of the Nordkette mountains just above the old town of Innsbruck, Künstlerhaus Büchsenhausen offers light-flooded studios, wooden sprung floors, and historic Alpine architecture.\n\nKünstler*innenhaus Büchsenhausen, Innsbruck\nBüchsenhausen is our home for the second half of the festival, 16–19 August 2027. In a former ballroom with a large dance room and a terrace, we spend four full days together, from morning to evening: Contact Improvisation classes, open talks, performances and shared meals. Evening jams are possible too.",
+        "photos": [
+          "img/common/venues/buxenhausen_1.jpg",
+          "img/common/venues/Venue.jpg",
+          "img/common/venues/Venue1.jpg",
+          "img/common/venues/Venue2.jpg",
+          "img/common/venues/Venue3.jpg",
+          "img/common/venues/Venue4.jpg",
+          "img/common/venues/Venue5.jpg",
+          "img/common/venues/Venue6.jpg",
+          "img/common/venues/Venue7.jpg"
+        ]
+      },
+      {
+        "name": "Outdoor",
+        "address": "",
+        "map_url": "",
+        "desc": "Vertical dance: location to be announced\nThe first part of the festival, 13–15 August 2027, is dedicated to vertical dance. We plan to work outdoors in the Alpine landscape of Tyrol, with ropes rigged on a rock face or wall. If conditions or permits do not allow this, we will move into an indoor space with enough height. We will announce the final location as soon as it is confirmed.",
+        "photos": []
+      }
+    ],
     "venue_name": "Künstlerhaus Büchsenhausen",
     "venue_address": "Weiherburggasse 13, 6020 Innsbruck, Austria",
-    "venue_desc": "Located on the slope of the Nordkette mountains just above the old town of Innsbruck, Künstlerhaus Büchsenhausen offers light-flooded studios, wooden sprung floors, and historic Alpine architecture.",
+    "venue_map_url": "",
+    "venue_desc": "Located on the slope of the Nordkette mountains just above the old town of Innsbruck, Künstlerhaus Büchsenhausen offers light-flooded studios, wooden sprung floors, and historic Alpine architecture.\n\nKünstler*innenhaus Büchsenhausen, Innsbruck\nBüchsenhausen is our home for the second half of the festival, 16–19 August 2027. In a former ballroom with a large dance room and a terrace, we spend four full days together, from morning to evening: Contact Improvisation classes, open talks, performances and shared meals. Evening jams are possible too.",
     "venue_photos": [
       "img/common/venues/buxenhausen_1.jpg",
       "img/common/venues/Venue.jpg",
@@ -286,9 +313,12 @@
       "img/common/venues/Venue6.jpg",
       "img/common/venues/Venue7.jpg"
     ],
-    "accommodation_info": "Innsbruck offers a wide range of hostels, apartments, and camp sites. We also coordinate a community hosting network.",
+    "accommodation_title": "Where to stay",
+    "accommodation_url": "https://docs.google.com/forms/d/e/1FAIpQLSeWRrLNX7FpHKYyRgLL8FIDEysSbhXNlVUXihPiM-hK7Vm8pg/viewform?usp=header",
+    "accommodation_info": "Innsbruck has plenty of Airbnbs and hotels on Booking.com, but in August they are expensive, so we are currently looking for more affordable alternatives. As in the last four years, we also help participants find a place to stay with friends of the festival. If you need accommodation, please leave your request in our Google form. We will do our best to find a solution for everyone.",
+    "accommodation_photos": [],
     "food_chef": "Communal Meals by Maya Schwartz",
-    "food_desc": "Maya Schwartz prepares fresh, nourishing, 100% vegetarian and vegan meals using organic produce sourced directly from Tirolean farmers.",
+    "food_desc": "Maya Schwartz prepares fresh, nourishing, 100% vegetarian and vegan meals using organic produce sourced directly from Tirolean farmers and stores. Registration will be open in April - June 2027.",
     "food_photos": [
       "img/festivals/2026/Maya1.jpg",
       "img/festivals/2026/Maya2.jpg",
@@ -300,6 +330,14 @@
       "img/festivals/2026/Maya8.jpg",
       "img/festivals/2026/Maya9.jpg"
     ]
+  },
+  "open_call": {
+    "title": "",
+    "subtitle": "",
+    "desc": "",
+    "button_text": "",
+    "button_url": "",
+    "show_banner": true
   },
   "team_partners": {
     "team": [
