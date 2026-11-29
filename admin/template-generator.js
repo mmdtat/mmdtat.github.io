@@ -994,6 +994,18 @@ ${galleryTabHtml}
         const arch = fest.archive || {};
         const archVideos = arch.videos || [];
         const archPhotos = arch.photos || [];
+        const oc = fest.open_call || {};
+        const hasOpenCall = Boolean(oc.title || oc.desc || oc.button_url);
+        const venuesList = (Array.isArray(vf.venues) && vf.venues.length > 0)
+            ? vf.venues
+            : ((vf.venue_name || vf.venue_address || vf.venue_desc || (vf.venue_photos && vf.venue_photos.length))
+                ? [{ name: vf.venue_name || 'Venue', address: vf.venue_address || '', map_url: vf.venue_map_url || '', desc: vf.venue_desc || '', photos: vf.venue_photos || [] }]
+                : []);
+        const hasVenueTab = Boolean(
+            venuesList.length > 0 ||
+            vf.accommodation_title || vf.accommodation_info || (vf.accommodation_photos && vf.accommodation_photos.length) ||
+            vf.food_chef || vf.food_desc || (vf.food_photos && vf.food_photos.length)
+        );
 
         // Build active tabs list
         const tabs = [];
@@ -1011,8 +1023,9 @@ ${galleryTabHtml}
         if (perfs.length > 0) tabs.push({ id: 'performances', label: 'Performances' });
         if (musicians.length > 0) tabs.push({ id: 'musicians', label: 'Musicians & Guests' });
         if (schedule.length > 0 || prog.intro || prog.google_sheets_url || prog.image) tabs.push({ id: 'program', label: 'Program' });
-        if (vf.venue_name || vf.venue_desc) tabs.push({ id: 'venue', label: 'Venue & Food' });
+        if (hasVenueTab) tabs.push({ id: 'venue', label: 'Venue & Food' });
         if (team.length > 0 || partners.length > 0) tabs.push({ id: 'team', label: 'Team & Partners' });
+        if (hasOpenCall) tabs.push({ id: 'opencall', label: 'Open Call' });
 
         if (isArchived) {
             tabs.push({ id: 'registration', label: 'Registration' });
@@ -1220,9 +1233,35 @@ ${galleryTabHtml}
             </div>`;
         }
 
-        // Venue & Food Photos Grid
-        const venuePhotosHtml = (vf.venue_photos || []).map(p => `
-            <img src="${this.formatPageImgUrl(p, 0)}" alt="Venue photo" loading="lazy" onclick="openFestLightbox(this.src)">
+        // Venue, Accommodation & Food HTML
+        const venuesSwitcherHtml = venuesList.length > 1 ? `
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;">
+                ${venuesList.map((v, i) => `<button type="button" class="fest-tab-btn${i === 0 ? ' active' : ''} fest-venue-switch-btn" data-venue-idx="${i}" onclick="document.querySelectorAll('.fest-venue-switch-btn').forEach((b,bi)=>b.classList.toggle('active',bi===${i})); document.querySelectorAll('.fest-venue-panel').forEach((p,pi)=>p.style.display=pi===${i}?'block':'none');">${v.name || `Location ${i + 1}`}</button>`).join('\n                ')}
+            </div>` : '';
+
+        const venuesPanelsHtml = venuesList.map((v, i) => {
+            const vPhotos = (Array.isArray(v.photos) ? v.photos : []).map(p => `
+                <img src="${this.formatPageImgUrl(p, 0)}" alt="${(v.name || 'Venue').replace(/"/g, '&quot;')}" loading="lazy" onclick="openFestLightbox(this.src)">
+            `).join('');
+            const mapHref = v.map_url ? (/^https?:\/\//i.test(v.map_url) ? v.map_url : `https://${v.map_url}`) : '';
+            return `
+            <div class="fest-venue-panel" style="display:${i === 0 ? 'block' : 'none'}; margin-bottom: 48px;">
+                <h2 style="margin-bottom: 12px;">${v.name || 'Venue'}</h2>
+                ${(v.address || mapHref) ? `
+                <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom: 20px;">
+                    ${v.address ? `<p style="font-weight: 500; color: var(--text-meta); margin:0;">📍 ${v.address}</p>` : ''}
+                    ${mapHref ? `<a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border:1px solid var(--border); border-radius:4px; text-decoration:none; font-size:0.85rem;">Open in Google Maps &rarr;</a>` : ''}
+                </div>` : ''}
+                ${v.desc ? `<p style="max-width: 820px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 28px;">${v.desc.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>` : ''}
+                ${vPhotos ? `
+                <div class="fest-gallery-grid">
+                    ${vPhotos}
+                </div>` : ''}
+            </div>`;
+        }).join('');
+
+        const accPhotosHtml = (vf.accommodation_photos || []).map(p => `
+            <img src="${this.formatPageImgUrl(p, 0)}" alt="Accommodation photo" loading="lazy" onclick="openFestLightbox(this.src)">
         `).join('');
         const foodPhotosHtml = (vf.food_photos || []).map(p => `
             <img src="${this.formatPageImgUrl(p, 0)}" alt="Food photo" loading="lazy" onclick="openFestLightbox(this.src)">
@@ -1503,38 +1542,49 @@ ${galleryTabHtml}
             </div>` : ''}
         </div>` : ''}
 
-        ${(vf.venue_name || vf.venue_desc) ? `
+        ${hasVenueTab ? `
         <!-- ==========================================
-             TAB 7: VENUE & FOOD
+             TAB 7: VENUE, ACCOMMODATION & FOOD
              ========================================== -->
         <div id="fest-tab-venue" class="fest-tab-panel" style="display: none;">
+            ${venuesList.length > 0 ? `
             <span class="section-tag">Location &amp; Logistics</span>
-            <h2 style="margin-bottom: 16px;">${vf.venue_name || 'Venue'}</h2>
-            ${vf.venue_address ? `<p style="font-weight: 500; color: var(--text-meta); margin-bottom: 24px;">📍 ${vf.venue_address}</p>` : ''}
-            ${vf.venue_desc ? `<p style="max-width: 820px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 32px;">${vf.venue_desc.replace(/\n\n/g, '<br><br>')}</p>` : ''}
+            ${venuesSwitcherHtml}
+            ${venuesPanelsHtml}` : ''}
 
-            ${venuePhotosHtml ? `
-            <div class="fest-gallery-grid" style="margin-bottom: 48px;">
-                ${venuePhotosHtml}
-            </div>` : ''}
-
-            ${vf.accommodation_info ? `
+            ${(vf.accommodation_title || vf.accommodation_info || accPhotosHtml) ? `
             <div style="border: 1px solid var(--border); padding: 36px; background: var(--bg-off); margin-bottom: 48px;">
                 <span class="section-tag">Accommodation Guidance</span>
-                <h3 style="margin-bottom: 12px;">Where to Stay</h3>
-                <p>${vf.accommodation_info.replace(/\n\n/g, '<br><br>')}</p>
+                <h3 style="margin-bottom: 12px;">${vf.accommodation_title || 'Where to Stay'}</h3>
+                ${vf.accommodation_info ? `<p style="max-width: 820px; line-height: 1.7;">${vf.accommodation_info.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>` : ''}
+                ${vf.accommodation_url ? `<p style="margin-top: 18px; margin-bottom: 0;"><a href="${/^https?:\/\//i.test(vf.accommodation_url) ? vf.accommodation_url : `https://${vf.accommodation_url}`}" target="_blank" rel="noopener noreferrer" class="buy-button" style="display:inline-block; margin-top:0 !important;">Accommodation Info &rarr;</a></p>` : ''}
+                ${accPhotosHtml ? `
+                <div class="fest-gallery-grid" style="margin-top: 24px;">
+                    ${accPhotosHtml}
+                </div>` : ''}
             </div>` : ''}
 
             ${vf.food_chef || vf.food_desc || foodPhotosHtml ? `
             <div style="border-top: 1px solid var(--border); padding-top: 36px;">
                 <span class="section-tag">Nourishment</span>
                 <h3 style="margin-bottom: 12px;">${vf.food_chef || 'Communal Meals'}</h3>
-                ${vf.food_desc ? `<p style="max-width: 820px; font-size: 1.05rem; line-height: 1.7;">${vf.food_desc.replace(/\n\n/g, '<br><br>')}</p>` : ''}
+                ${vf.food_desc ? `<p style="max-width: 820px; font-size: 1.05rem; line-height: 1.7;">${vf.food_desc.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>` : ''}
                 ${foodPhotosHtml ? `
                 <div class="fest-gallery-grid" style="margin-top: 24px;">
                     ${foodPhotosHtml}
                 </div>` : ''}
             </div>` : ''}
+        </div>` : ''}
+
+        ${hasOpenCall ? `
+        <!-- ==========================================
+             OPEN CALL
+             ========================================== -->
+        <div id="fest-tab-opencall" class="fest-tab-panel" style="display: none;">
+            <span class="section-tag">${oc.subtitle || 'Open Call'}</span>
+            <h2 style="margin-bottom: 20px;">${oc.title || 'Open Call'}</h2>
+            ${oc.desc ? `<div style="max-width: 820px; font-size: 1.05rem; line-height: 1.75; margin-bottom: 28px;">${oc.desc.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</div>` : ''}
+            ${oc.button_url ? `<a href="${/^https?:\/\//i.test(oc.button_url) ? oc.button_url : `https://${oc.button_url}`}" target="_blank" rel="noopener noreferrer" class="buy-button" style="display:inline-block;">${oc.button_text || 'Apply Now →'}</a>` : ''}
         </div>` : ''}
 
         ${(team.length > 0 || partners.length > 0) ? `

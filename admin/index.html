@@ -690,9 +690,10 @@
                 <button type="button" class="fest-tab-nav-btn" data-subtab="performances">5. Перформансы</button>
                 <button type="button" class="fest-tab-nav-btn" data-subtab="musicians">6. Музыканты</button>
                 <button type="button" class="fest-tab-nav-btn" data-subtab="program">7. Программа</button>
-                <button type="button" class="fest-tab-nav-btn" data-subtab="venue">8. Локация &amp; Еда</button>
+                <button type="button" class="fest-tab-nav-btn" data-subtab="venue">8. Локации, Жильё &amp; Еда</button>
                 <button type="button" class="fest-tab-nav-btn" data-subtab="team">9. Команда</button>
                 <button type="button" class="fest-tab-nav-btn" data-subtab="archive">10. Архив</button>
+                <button type="button" class="fest-tab-nav-btn" data-subtab="opencall">11. Open Call</button>
             </div>
 
                     <form id="festivalModalForm" style="display:flex; flex-direction:column;" novalidate>
@@ -988,41 +989,47 @@ Shared meals and informal gatherings in the heart of the Tirol mountains."></tex
                         </div>
                     </div>
 
-                    <!-- TAB 8: VENUE & FOOD -->
+                    <!-- TAB 8: VENUE, ACCOMMODATION & FOOD -->
                     <div class="fest-subtab-pane" id="pane-fest-venue">
                         <div class="editor-section-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                            <h4>Локация и залы</h4>
-                            <button type="button" class="btn btn-sm" id="festVenueFoodCopyAll2026Btn">📋 Скопировать локацию и фото с 2026 года</button>
+                            <div>
+                                <h4>Локации и залы (Venues)</h4>
+                                <p>Можно добавить несколько площадок (например: Büchsenhausen, Theater Praesent, Outdoor / Скала) — у каждой свои фото, описание и ссылка на Google Карты</p>
+                            </div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-sm" id="festVenueFoodCopyAll2026Btn">📋 Скопировать локацию и фото с 2026 года</button>
+                                <button type="button" class="btn btn-sm btn-primary" id="addFestVenueBtn">+ Добавить локацию</button>
+                            </div>
+                        </div>
+                        <div id="festVenuesContainer" style="display:flex; flex-direction:column; gap:16px; margin-bottom:28px;"></div>
+
+                        <div class="editor-section-header" style="margin-top:28px;">
+                            <h4>Проживание (Accommodation)</h4>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="form-label">Название площадки</label>
-                                <input type="text" class="form-control" id="festVenueName" placeholder="Künstlerhaus Büchsenhausen">
+                                <label class="form-label">Заголовок блока проживания</label>
+                                <input type="text" class="form-control" id="festAccommodationTitle" placeholder="Where to Stay">
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Точный адрес</label>
-                                <input type="text" class="form-control" id="festVenueAddress" placeholder="Weiherburggasse 13, 6020 Innsbruck, Austria">
+                                <label class="form-label">Ссылка (опц., на форму или список жилья)</label>
+                                <input type="text" class="form-control" id="festAccommodationUrl" placeholder="https://...">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Описание здания, залов и атмосферы</label>
-                            <textarea class="form-control" id="festVenueDesc" rows="3"></textarea>
+                            <label class="form-label">Описание проживания (Accommodation Guidance)</label>
+                            <textarea class="form-control" id="festAccommodationInfo" rows="3" placeholder="Innsbruck offers a wide range of hostels, apartments, and camp sites. We also coordinate a community hosting network..."></textarea>
                         </div>
                         <div class="form-group">
                             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                                <label class="form-label" style="margin:0;">Фотографии площадки</label>
-                                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                    <button type="button" class="btn btn-sm" id="festVenueCopy2026Btn">Взять фото площадки 2026</button>
-                                    <button type="button" class="btn btn-sm btn-primary" id="festVenueUploadBtn">+ Загрузить фото площадки</button>
-                                    <input type="file" id="festVenueFileInput" accept="image/*" multiple style="display:none;">
+                                <label class="form-label" style="margin:0;">Фотографии проживания (опц.)</label>
+                                <div>
+                                    <button type="button" class="btn btn-sm btn-primary" id="festAccommodationUploadBtn">+ Загрузить фото жилья</button>
+                                    <input type="file" id="festAccommodationFileInput" accept="image/*" multiple style="display:none;">
                                 </div>
                             </div>
-                            <div id="festVenuePhotosGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; margin-bottom:8px;"></div>
-                            <textarea class="form-control" id="festVenuePhotos" rows="2" placeholder="img/common/venues/buxenhausen_1.jpg"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Советы по проживанию (Accommodation Guidance)</label>
-                            <textarea class="form-control" id="festAccommodationInfo" rows="3" placeholder="Innsbruck offers a wide range of hostels, apartments, and camp sites. We also coordinate a community hosting network..."></textarea>
+                            <div id="festAccommodationPhotosGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; margin-bottom:8px;"></div>
+                            <textarea class="form-control" id="festAccommodationPhotos" rows="2" placeholder="img/festivals/accommodation/..."></textarea>
                         </div>
 
                         <div class="editor-section-header" style="margin-top:28px;">
@@ -1148,6 +1155,38 @@ Shared meals and informal gatherings in the heart of the Tirol mountains."></tex
                                     <textarea class="form-control" id="festArchivePhotos" rows="5" placeholder="img/festivals/2026/archive/5R7A9054_compress.jpg"></textarea>
                                     <div class="form-hint" style="margin-top:4px;">Синхронизируется с визуальной галереей выше.</div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 11: OPEN CALL -->
+                    <div class="fest-subtab-pane" id="pane-fest-opencall">
+                        <div class="editor-section-header">
+                            <h4>Open Call</h4>
+                            <p>Если заполнено — на странице фестиваля появится отдельная вкладка «Open Call». Если пусто — вкладка скрыта.</p>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Заголовок</label>
+                                <input type="text" class="form-control" id="festOpenCallTitle" placeholder="Open Call for Artists &amp; Helpers">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Дедлайн / Подзаголовок (опц.)</label>
+                                <input type="text" class="form-control" id="festOpenCallSubtitle" placeholder="Deadline: March 31, 2027">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Описание</label>
+                            <textarea class="form-control" id="festOpenCallDesc" rows="5" placeholder="Условия подачи заявки, кого вы ищете, что предоставляется..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Текст кнопки (опц.)</label>
+                                <input type="text" class="form-control" id="festOpenCallBtnText" placeholder="Apply Now →">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ссылка на форму заявки (опц.)</label>
+                                <input type="text" class="form-control" id="festOpenCallBtnUrl" placeholder="https://forms.gle/...">
                             </div>
                         </div>
                     </div>

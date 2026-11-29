@@ -2624,18 +2624,43 @@ function populateFestivalForm(f) {
     schedCont.innerHTML = '';
     (prog.schedule || []).forEach(s => addFestScheduleRow(s));
 
-    // Venue & Food
+    // Venue, Accommodation & Food
     const vf = f.venue_food || {};
-    document.getElementById('festVenueName').value = vf.venue_name || '';
-    document.getElementById('festVenueAddress').value = vf.venue_address || '';
-    document.getElementById('festVenueDesc').value = vf.venue_desc || '';
-    document.getElementById('festVenuePhotos').value = (vf.venue_photos || []).join('\n');
-    renderFestMultiPhotoGrid('festVenuePhotos', 'festVenuePhotosGrid');
+    const venuesCont = document.getElementById('festVenuesContainer');
+    if (venuesCont) {
+        venuesCont.innerHTML = '';
+        const venuesList = Array.isArray(vf.venues) && vf.venues.length > 0
+            ? vf.venues
+            : ((vf.venue_name || vf.venue_address || vf.venue_desc || (vf.venue_photos && vf.venue_photos.length))
+                ? [{
+                    name: vf.venue_name || '',
+                    address: vf.venue_address || '',
+                    map_url: vf.venue_map_url || '',
+                    desc: vf.venue_desc || '',
+                    photos: vf.venue_photos || []
+                }]
+                : []);
+        venuesList.forEach(v => addFestVenueRow(v));
+    }
+    if (document.getElementById('festAccommodationTitle')) document.getElementById('festAccommodationTitle').value = vf.accommodation_title || '';
+    if (document.getElementById('festAccommodationUrl')) document.getElementById('festAccommodationUrl').value = vf.accommodation_url || '';
     document.getElementById('festAccommodationInfo').value = vf.accommodation_info || '';
+    if (document.getElementById('festAccommodationPhotos')) {
+        document.getElementById('festAccommodationPhotos').value = (vf.accommodation_photos || []).join('\n');
+        renderFestMultiPhotoGrid('festAccommodationPhotos', 'festAccommodationPhotosGrid');
+    }
     document.getElementById('festFoodChef').value = vf.food_chef || '';
     document.getElementById('festFoodDesc').value = vf.food_desc || '';
     document.getElementById('festFoodPhotos').value = (vf.food_photos || []).join('\n');
     renderFestMultiPhotoGrid('festFoodPhotos', 'festFoodPhotosGrid');
+
+    // Open Call
+    const oc = f.open_call || {};
+    if (document.getElementById('festOpenCallTitle')) document.getElementById('festOpenCallTitle').value = oc.title || '';
+    if (document.getElementById('festOpenCallSubtitle')) document.getElementById('festOpenCallSubtitle').value = oc.subtitle || '';
+    if (document.getElementById('festOpenCallDesc')) document.getElementById('festOpenCallDesc').value = oc.desc || '';
+    if (document.getElementById('festOpenCallBtnText')) document.getElementById('festOpenCallBtnText').value = oc.button_text || '';
+    if (document.getElementById('festOpenCallBtnUrl')) document.getElementById('festOpenCallBtnUrl').value = oc.button_url || '';
 
     // Team & Partners
     const tp = f.team_partners || {};
@@ -3185,11 +3210,8 @@ if (festArchUploadBtn && festArchFileInput) {
 
 const festPhotoPreviewCache = {};
 
-function renderFestMultiPhotoGrid(textareaId, gridId) {
-    const textarea = document.getElementById(textareaId);
-    const grid = document.getElementById(gridId);
+function renderMultiPhotoGridEl(textarea, grid) {
     if (!textarea || !grid) return;
-
     const paths = textarea.value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
     grid.innerHTML = '';
     paths.forEach((p, idx) => {
@@ -3203,19 +3225,19 @@ function renderFestMultiPhotoGrid(textareaId, gridId) {
         item.querySelector('button').addEventListener('click', () => {
             const next = paths.filter((_, i) => i !== idx);
             textarea.value = next.join('\n');
-            renderFestMultiPhotoGrid(textareaId, gridId);
+            renderMultiPhotoGridEl(textarea, grid);
         });
         grid.appendChild(item);
     });
 }
 
-function setupFestMultiPhotoField({ textareaId, gridId, uploadBtnId, fileInputId, subpath }) {
-    const textarea = document.getElementById(textareaId);
-    const uploadBtn = document.getElementById(uploadBtnId);
-    const fileInput = document.getElementById(fileInputId);
-    if (!textarea || !uploadBtn || !fileInput) return;
+function renderFestMultiPhotoGrid(textareaId, gridId) {
+    renderMultiPhotoGridEl(document.getElementById(textareaId), document.getElementById(gridId));
+}
 
-    textarea.addEventListener('input', () => renderFestMultiPhotoGrid(textareaId, gridId));
+function attachMultiPhotoUploadEl(uploadBtn, fileInput, textarea, grid, subpath) {
+    if (!textarea || !uploadBtn || !fileInput) return;
+    textarea.addEventListener('input', () => renderMultiPhotoGridEl(textarea, grid));
     uploadBtn.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', async function() {
         if (!this.files || !this.files.length) return;
@@ -3241,7 +3263,7 @@ function setupFestMultiPhotoField({ textareaId, gridId, uploadBtnId, fileInputId
                 if (!existing.includes(cleanPath)) existing.push(cleanPath);
             }
             textarea.value = existing.join('\n');
-            renderFestMultiPhotoGrid(textareaId, gridId);
+            renderMultiPhotoGridEl(textarea, grid);
             showToast(`Загружено фото: ${files.length}`);
         } catch (err) {
             showToast('Ошибка загрузки фото: ' + err.message, true);
@@ -3251,12 +3273,22 @@ function setupFestMultiPhotoField({ textareaId, gridId, uploadBtnId, fileInputId
     });
 }
 
+function setupFestMultiPhotoField({ textareaId, gridId, uploadBtnId, fileInputId, subpath }) {
+    attachMultiPhotoUploadEl(
+        document.getElementById(uploadBtnId),
+        document.getElementById(fileInputId),
+        document.getElementById(textareaId),
+        document.getElementById(gridId),
+        subpath
+    );
+}
+
 setupFestMultiPhotoField({
-    textareaId: 'festVenuePhotos',
-    gridId: 'festVenuePhotosGrid',
-    uploadBtnId: 'festVenueUploadBtn',
-    fileInputId: 'festVenueFileInput',
-    subpath: 'festivals/venues'
+    textareaId: 'festAccommodationPhotos',
+    gridId: 'festAccommodationPhotosGrid',
+    uploadBtnId: 'festAccommodationUploadBtn',
+    fileInputId: 'festAccommodationFileInput',
+    subpath: 'festivals/accommodation'
 });
 setupFestMultiPhotoField({
     textareaId: 'festFoodPhotos',
@@ -3289,21 +3321,87 @@ const FEST_2026_FOOD_PHOTOS = [
     'img/festivals/2026/Maya9.jpg'
 ];
 
-function appendFestPhotoPaths(textareaId, gridId, newPaths) {
-    const textarea = document.getElementById(textareaId);
+function appendFestPhotoPathsEl(textarea, grid, newPaths) {
     if (!textarea) return;
     const existing = textarea.value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
     newPaths.forEach(p => {
         if (!existing.includes(p)) existing.push(p);
     });
     textarea.value = existing.join('\n');
-    renderFestMultiPhotoGrid(textareaId, gridId);
+    renderMultiPhotoGridEl(textarea, grid);
 }
 
-document.getElementById('festVenueCopy2026Btn')?.addEventListener('click', () => {
-    appendFestPhotoPaths('festVenuePhotos', 'festVenuePhotosGrid', FEST_2026_VENUE_PHOTOS);
-    showToast('Добавлены фото площадки 2026 года (8 фото)');
-});
+function appendFestPhotoPaths(textareaId, gridId, newPaths) {
+    appendFestPhotoPathsEl(document.getElementById(textareaId), document.getElementById(gridId), newPaths);
+}
+
+function addFestVenueRow(venue = {}) {
+    const container = document.getElementById('festVenuesContainer');
+    if (!container) return;
+    const photosArr = Array.isArray(venue.photos) ? venue.photos : [];
+    const card = document.createElement('div');
+    card.className = 'repeater-card';
+    card.innerHTML = `
+        <div class="repeater-card-header">
+            <span class="repeater-card-title">${escapeHtml(venue.name || 'Новая локация')}</span>
+            <button type="button" class="btn btn-sm btn-danger btn-remove-row">Удалить</button>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Название площадки *</label>
+                <input type="text" class="form-control venue-name" value="${escapeHtml(venue.name || '')}" placeholder="Künstlerhaus Büchsenhausen / Theater Praesent / Rock CI">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Адрес</label>
+                <input type="text" class="form-control venue-address" value="${escapeHtml(venue.address || '')}" placeholder="Weiherburggasse 13, 6020 Innsbruck, Austria">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Ссылка на Google Карты (опц.)</label>
+            <input type="text" class="form-control venue-map-url" value="${escapeHtml(venue.map_url || '')}" placeholder="https://maps.google.com/...">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Описание локации, залов и атмосферы</label>
+            <textarea class="form-control venue-desc" rows="3">${escapeHtml(venue.desc || '')}</textarea>
+        </div>
+        <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <label class="form-label" style="margin:0;">Фотографии этой локации</label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-copy-2026-venue-photos">Взять фото площадки 2026</button>
+                    <button type="button" class="btn btn-sm btn-primary btn-upload-venue-photos">+ Загрузить фото</button>
+                    <input type="file" class="venue-photos-input" accept="image/*" multiple style="display:none;">
+                </div>
+            </div>
+            <div class="venue-photos-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; margin-bottom:8px;"></div>
+            <textarea class="form-control venue-photos" rows="2" placeholder="img/common/venues/Venue.jpg">${escapeHtml(photosArr.join('\n'))}</textarea>
+        </div>
+    `;
+    const nameInput = card.querySelector('.venue-name');
+    const titleEl = card.querySelector('.repeater-card-title');
+    nameInput.addEventListener('input', (e) => {
+        titleEl.textContent = e.target.value.trim() || 'Новая локация';
+    });
+    card.querySelector('.btn-remove-row').addEventListener('click', () => card.remove());
+
+    const photosTa = card.querySelector('.venue-photos');
+    const photosGrid = card.querySelector('.venue-photos-grid');
+    renderMultiPhotoGridEl(photosTa, photosGrid);
+    attachMultiPhotoUploadEl(
+        card.querySelector('.btn-upload-venue-photos'),
+        card.querySelector('.venue-photos-input'),
+        photosTa,
+        photosGrid,
+        'festivals/venues'
+    );
+    card.querySelector('.btn-copy-2026-venue-photos').addEventListener('click', () => {
+        appendFestPhotoPathsEl(photosTa, photosGrid, FEST_2026_VENUE_PHOTOS);
+        showToast('Добавлены фото площадки 2026 года (8 фото)');
+    });
+    container.appendChild(card);
+}
+
+document.getElementById('addFestVenueBtn')?.addEventListener('click', () => addFestVenueRow());
 
 document.getElementById('festFoodCopy2026Btn')?.addEventListener('click', () => {
     appendFestPhotoPaths('festFoodPhotos', 'festFoodPhotosGrid', FEST_2026_FOOD_PHOTOS);
@@ -3314,13 +3412,26 @@ document.getElementById('festVenueFoodCopyAll2026Btn')?.addEventListener('click'
     try {
         const sample = await apiGet('festivals/CITyrolFest2026');
         const vf = (sample && sample.venue_food) || {};
-        if (vf.venue_name) document.getElementById('festVenueName').value = vf.venue_name;
-        if (vf.venue_address) document.getElementById('festVenueAddress').value = vf.venue_address;
-        if (vf.venue_desc) document.getElementById('festVenueDesc').value = vf.venue_desc;
+        const venuesCont = document.getElementById('festVenuesContainer');
+        if (venuesCont) {
+            if (!venuesCont.querySelector('.repeater-card')) {
+                addFestVenueRow({
+                    name: vf.venue_name || 'Künstlerhaus Büchsenhausen',
+                    address: vf.venue_address || '',
+                    desc: vf.venue_desc || '',
+                    photos: FEST_2026_VENUE_PHOTOS
+                });
+            } else {
+                const firstCard = venuesCont.querySelector('.repeater-card');
+                if (vf.venue_name && !firstCard.querySelector('.venue-name').value.trim()) firstCard.querySelector('.venue-name').value = vf.venue_name;
+                if (vf.venue_address && !firstCard.querySelector('.venue-address').value.trim()) firstCard.querySelector('.venue-address').value = vf.venue_address;
+                if (vf.venue_desc && !firstCard.querySelector('.venue-desc').value.trim()) firstCard.querySelector('.venue-desc').value = vf.venue_desc;
+                appendFestPhotoPathsEl(firstCard.querySelector('.venue-photos'), firstCard.querySelector('.venue-photos-grid'), FEST_2026_VENUE_PHOTOS);
+            }
+        }
         if (vf.accommodation_info) document.getElementById('festAccommodationInfo').value = vf.accommodation_info;
         if (vf.food_chef) document.getElementById('festFoodChef').value = vf.food_chef;
         if (vf.food_desc) document.getElementById('festFoodDesc').value = vf.food_desc;
-        appendFestPhotoPaths('festVenuePhotos', 'festVenuePhotosGrid', FEST_2026_VENUE_PHOTOS);
         appendFestPhotoPaths('festFoodPhotos', 'festFoodPhotosGrid', FEST_2026_FOOD_PHOTOS);
         showToast('Локация, питание и все фото 2026 года скопированы!');
     } catch (err) {
@@ -3566,16 +3677,40 @@ if (festivalModalForm) {
             }
         });
 
-        // Venue & Food
-        const venueName = document.getElementById('festVenueName').value.trim();
-        const venueAddress = document.getElementById('festVenueAddress').value.trim();
-        const venueDesc = document.getElementById('festVenueDesc').value.trim();
-        const venuePhotos = document.getElementById('festVenuePhotos').value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
+        // Venue, Accommodation & Food
+        const venues = [];
+        document.querySelectorAll('#festVenuesContainer .repeater-card').forEach(card => {
+            const vName = card.querySelector('.venue-name')?.value.trim() || '';
+            const vAddr = card.querySelector('.venue-address')?.value.trim() || '';
+            const vMap = card.querySelector('.venue-map-url')?.value.trim() || '';
+            const vDesc = card.querySelector('.venue-desc')?.value.trim() || '';
+            const vPhotos = (card.querySelector('.venue-photos')?.value || '').split(/[\n,]/).map(s => s.trim()).filter(Boolean);
+            if (vName || vAddr || vDesc || vPhotos.length > 0) {
+                venues.push({ name: vName, address: vAddr, map_url: vMap, desc: vDesc, photos: vPhotos });
+            }
+        });
+        const primaryVenue = venues[0] || {};
+        const venueName = primaryVenue.name || '';
+        const venueAddress = primaryVenue.address || '';
+        const venueMapUrl = primaryVenue.map_url || '';
+        const venueDesc = primaryVenue.desc || '';
+        const venuePhotos = primaryVenue.photos || [];
+
+        const accommodationTitle = document.getElementById('festAccommodationTitle')?.value.trim() || '';
+        const accommodationUrl = document.getElementById('festAccommodationUrl')?.value.trim() || '';
         const accommodationInfo = document.getElementById('festAccommodationInfo').value.trim();
+        const accommodationPhotos = document.getElementById('festAccommodationPhotos')?.value.split(/[\n,]/).map(s => s.trim()).filter(Boolean) || [];
 
         const foodChef = document.getElementById('festFoodChef').value.trim();
         const foodDesc = document.getElementById('festFoodDesc').value.trim();
         const foodPhotos = document.getElementById('festFoodPhotos')?.value.split(/[\n,]/).map(s => s.trim()).filter(Boolean) || [];
+
+        // Open Call
+        const openCallTitle = document.getElementById('festOpenCallTitle')?.value.trim() || '';
+        const openCallSubtitle = document.getElementById('festOpenCallSubtitle')?.value.trim() || '';
+        const openCallDesc = document.getElementById('festOpenCallDesc')?.value.trim() || '';
+        const openCallBtnText = document.getElementById('festOpenCallBtnText')?.value.trim() || '';
+        const openCallBtnUrl = document.getElementById('festOpenCallBtnUrl')?.value.trim() || '';
 
         // Team & Partners
         const team = [];
@@ -3662,14 +3797,26 @@ if (festivalModalForm) {
                 schedule
             },
             venue_food: {
+                venues,
                 venue_name: venueName,
                 venue_address: venueAddress,
+                venue_map_url: venueMapUrl,
                 venue_desc: venueDesc,
                 venue_photos: venuePhotos,
+                accommodation_title: accommodationTitle,
+                accommodation_url: accommodationUrl,
                 accommodation_info: accommodationInfo,
+                accommodation_photos: accommodationPhotos,
                 food_chef: foodChef,
                 food_desc: foodDesc,
                 food_photos: foodPhotos
+            },
+            open_call: {
+                title: openCallTitle,
+                subtitle: openCallSubtitle,
+                desc: openCallDesc,
+                button_text: openCallBtnText,
+                button_url: openCallBtnUrl
             },
             team_partners: {
                 team,
