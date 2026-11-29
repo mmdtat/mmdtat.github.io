@@ -332,11 +332,11 @@
     ]
   },
   "open_call": {
-    "title": "",
-    "subtitle": "",
-    "desc": "",
-    "button_text": "",
-    "button_url": "",
+    "title": "Open Call for participation for artists and dancers living in war zones",
+    "subtitle": "Deadline: April 30, 2027",
+    "desc": "The Solo & CI Tyrol Festival invites everyone who currently lives in a country or region affected by war or armed conflict to join us in Innsbruck, 13–19 August 2027. You do not need to be an artist or a dancer. All participants are welcome.\n\nWhat we offer:\n\n1. free participation in the festival\n2. a discount on festival meals\n3. free, simple accommodation with friends of the festival: this means a floor, a couch or a shared room, so please bring a sleeping mat and sleeping bag if you can.\n\nWhat we cannot offer:\nWe cannot pay for travel. We know that travelling from places affected by war can be complicated and costly, and we are sorry that we cannot cover this part.\n\nHow to apply\nPlease fill in our registration form. Tell us in a few lines where you live and what brings you to the festival. You do not need to send any documents. The number of places is limited, so we will reply individually by May 31.\n\nPublication on our website\nAfter we have chosen the participants, we will publish them on our website as guests of the festival. Please apply only if you are comfortable with this. Apart from that publication, we treat your information confidentially and use it only to organise your participation.",
+    "button_text": "Apply now:",
+    "button_url": "https://docs.google.com/forms/d/e/1FAIpQLSeslbshbSFL2ocLc0NIS_s-1_7Jqd0nyPHmw0UzTpYh3w--5A/viewform?usp=publish-editor",
     "show_banner": true
   },
   "team_partners": {
