@@ -2653,6 +2653,11 @@ function populateFestivalForm(f) {
     document.getElementById('festFoodDesc').value = vf.food_desc || '';
     document.getElementById('festFoodPhotos').value = (vf.food_photos || []).join('\n');
     renderFestMultiPhotoGrid('festFoodPhotos', 'festFoodPhotosGrid');
+    const foodBtnsCont = document.getElementById('festFoodButtonsContainer');
+    if (foodBtnsCont) {
+        foodBtnsCont.innerHTML = '';
+        (vf.food_buttons || []).forEach(b => addFestFoodBtnRow(b));
+    }
 
     // Open Call
     const oc = f.open_call || {};
@@ -3404,6 +3409,25 @@ function addFestVenueRow(venue = {}) {
 
 document.getElementById('addFestVenueBtn')?.addEventListener('click', () => addFestVenueRow());
 
+function addFestFoodBtnRow(btn = {}) {
+    const container = document.getElementById('festFoodButtonsContainer');
+    if (!container) return;
+    const row = document.createElement('div');
+    row.className = 'repeater-card';
+    row.style.padding = '10px 12px';
+    row.innerHTML = `
+        <div style="display:grid; grid-template-columns: 1fr 1.4fr auto; gap:8px; align-items:center;">
+            <input type="text" class="form-control food-btn-label" value="${escapeHtml(btn.label || '')}" placeholder="FOOD FULL FESTIVAL: 165 €">
+            <input type="text" class="form-control food-btn-url" value="${escapeHtml(btn.url || '')}" placeholder="https://buy.stripe.com/...">
+            <button type="button" class="btn btn-sm btn-danger btn-remove-row">&times;</button>
+        </div>
+    `;
+    row.querySelector('.btn-remove-row').addEventListener('click', () => row.remove());
+    container.appendChild(row);
+}
+
+document.getElementById('addFestFoodBtnRow')?.addEventListener('click', () => addFestFoodBtnRow());
+
 document.getElementById('festFoodCopy2026Btn')?.addEventListener('click', () => {
     appendFestPhotoPaths('festFoodPhotos', 'festFoodPhotosGrid', FEST_2026_FOOD_PHOTOS);
     showToast('Добавлены фото еды 2026 года (9 фото)');
@@ -3705,6 +3729,12 @@ if (festivalModalForm) {
         const foodChef = document.getElementById('festFoodChef').value.trim();
         const foodDesc = document.getElementById('festFoodDesc').value.trim();
         const foodPhotos = document.getElementById('festFoodPhotos')?.value.split(/[\n,]/).map(s => s.trim()).filter(Boolean) || [];
+        const foodButtons = [];
+        document.querySelectorAll('#festFoodButtonsContainer .repeater-card').forEach(card => {
+            const label = card.querySelector('.food-btn-label')?.value.trim() || '';
+            const url = card.querySelector('.food-btn-url')?.value.trim() || '';
+            if (label || url) foodButtons.push({ label: label || 'Pay for Food', url });
+        });
 
         // Open Call
         const openCallTitle = document.getElementById('festOpenCallTitle')?.value.trim() || '';
@@ -3811,7 +3841,8 @@ if (festivalModalForm) {
                 accommodation_photos: accommodationPhotos,
                 food_chef: foodChef,
                 food_desc: foodDesc,
-                food_photos: foodPhotos
+                food_photos: foodPhotos,
+                food_buttons: foodButtons
             },
             open_call: {
                 title: openCallTitle,

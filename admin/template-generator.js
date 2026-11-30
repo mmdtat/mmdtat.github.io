@@ -1266,6 +1266,10 @@ ${galleryTabHtml}
         const foodPhotosHtml = (vf.food_photos || []).map(p => `
             <img src="${this.formatPageImgUrl(p, 0)}" alt="Food photo" loading="lazy" onclick="openFestLightbox(this.src)">
         `).join('');
+        const foodButtonsHtml = (Array.isArray(vf.food_buttons) ? vf.food_buttons : []).filter(b => b && (b.label || b.url)).map(b => {
+            const href = b.url ? (/^https?:\/\//i.test(b.url) ? b.url : `https://${b.url}`) : '#';
+            return `<a href="${href}" target="_blank" rel="noopener" class="buy-button" style="margin-top: 0 !important;">${b.label || 'Pay for Food'}</a>`;
+        }).join('\n                ');
 
         // Team HTML
         const teamHtml = team.map(tm => `
@@ -1575,11 +1579,15 @@ ${galleryTabHtml}
                 </div>` : ''}
             </div>` : ''}
 
-            ${vf.food_chef || vf.food_desc || foodPhotosHtml ? `
+            ${vf.food_chef || vf.food_desc || foodButtonsHtml || foodPhotosHtml ? `
             <div style="border-top: 1px solid var(--border); padding-top: 36px;">
                 <span class="section-tag">Nourishment</span>
                 <h3 style="margin-bottom: 12px;">${vf.food_chef || 'Communal Meals'}</h3>
                 ${vf.food_desc ? `<p style="max-width: 820px; font-size: 1.05rem; line-height: 1.7;">${vf.food_desc.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</p>` : ''}
+                ${foodButtonsHtml ? `
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+                    ${foodButtonsHtml}
+                </div>` : ''}
                 ${foodPhotosHtml ? `
                 <div class="fest-gallery-grid" style="margin-top: 24px;">
                     ${foodPhotosHtml}
