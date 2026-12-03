@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dance Socks — Contact &amp; Solo · MMDT Merch &amp; Art Objects</title>
-    <meta name="description" content="Dance socks designed for contemporary and Contact Improvisation dancers. 96% cotton, 4% elastane. €12 per pair.">
+    <title>Dance Socks — Contact & Solo · MMDT Merch &amp; Art Objects</title>
+    <meta name="description" content="Dance socks designed for contemporary and Contact Improvisation dancers. Good grip on the floor, 96% cotton, 4% elastane.">
     <link rel="shortcut icon" href="../img/common/brand/lg.png" type="image/x-icon">
     <link rel="stylesheet" href="../css/modern-redesign.css">
     <script src="../js/modern-redesign.js" defer></script>
@@ -49,39 +49,43 @@
             <nav class="shop-breadcrumb" aria-label="Breadcrumb">
                 <a href="merch.html">Merch &amp; Art Objects</a>
                 <span>/</span>
-                <span>Dance Socks — Contact &amp; Solo</span>
+                <span>Dance Socks — Contact & Solo</span>
             </nav>
 
             <div class="product-detail">
                 <!-- Gallery -->
                 <div class="product-gallery">
                     <div class="product-gallery__main" id="mainImageTrigger" role="button" tabindex="0" aria-label="Open full-size image">
-                        <img id="mainProductImage" src="../img/pages/shop/socks-violet-front.png" alt="Dance Socks — Deep Violet (40-43)">
-                        <span class="product-gallery__zoom-hint">Click to zoom</span>
+                        <img id="mainProductImage" src="../img/pages/shop/socks-violet-front.png" alt="Dance Socks — Contact & Solo">
+                        <div class="product-gallery__video-wrap" id="mainVideoContainer" style="display:none;"></div>
+                        <span class="product-gallery__zoom-hint" id="mainZoomHint">Click to zoom</span>
                     </div>
                     <div class="product-gallery__thumbs">
-                        <button type="button" class="product-thumb active" data-img="../img/pages/shop/socks-violet-front.png" data-variant="violet" aria-label="Deep Violet front view">
+                        <button type="button" class="product-thumb active" data-media-type="image" data-img="../img/pages/shop/socks-violet-front.png" data-variant="violet" aria-label="Deep Violet front">
                             <img src="../img/pages/shop/socks-violet-front.png" alt="Deep Violet front">
                         </button>
-                        <button type="button" class="product-thumb" data-img="../img/pages/shop/socks-violet-back.png" data-variant="violet" aria-label="Deep Violet back view">
+                        <button type="button" class="product-thumb" data-media-type="image" data-img="../img/pages/shop/socks-violet-back.png" data-variant="violet" aria-label="Deep Violet back">
                             <img src="../img/pages/shop/socks-violet-back.png" alt="Deep Violet back">
                         </button>
-                        <button type="button" class="product-thumb" data-img="../img/pages/shop/socks-blue-front.png" data-variant="blue" aria-label="Light Blue front view">
+                        <button type="button" class="product-thumb" data-media-type="image" data-img="../img/pages/shop/socks-blue-front.png" data-variant="blue" aria-label="Light Blue front">
                             <img src="../img/pages/shop/socks-blue-front.png" alt="Light Blue front">
                         </button>
-                        <button type="button" class="product-thumb" data-img="../img/pages/shop/socks-blue-back.png" data-variant="blue" aria-label="Light Blue back view">
+                        <button type="button" class="product-thumb" data-media-type="image" data-img="../img/pages/shop/socks-blue-back.png" data-variant="blue" aria-label="Light Blue back">
                             <img src="../img/pages/shop/socks-blue-back.png" alt="Light Blue back">
+                        </button>
+                        <button type="button" class="product-thumb" data-media-type="image" data-img="../img/pages/shop/2026-11-26_091744.jpg" data-variant="blue" aria-label="Light Blue on feet">
+                            <img src="../img/pages/shop/2026-11-26_091744.jpg" alt="Light Blue on feet">
                         </button>
                     </div>
                 </div>
 
-                <!-- Product Info & Order Forms -->
+                <!-- Product Info & Order -->
                 <div class="product-info">
                     <span class="section-tag">MMDT Merch · Limited Batch</span>
-                    <h1 style="margin: 6px 0 0 0; font-size: clamp(1.8rem, 3vw, 2.4rem);">Dance Socks — Contact &amp; Solo</h1>
+                    <h1 style="margin: 6px 0 0 0; font-size: clamp(1.8rem, 3vw, 2.4rem);">Dance Socks — Contact & Solo</h1>
 
                     <div class="product-info__price-row">
-                        <span class="product-info__price">€12</span>
+                        <span class="product-info__price" id="productDisplayPrice">€12</span>
                         <span class="product-info__tax">per pair · plus shipping · kein USt-Ausweis, Kleinunternehmer</span>
                     </div>
 
@@ -92,32 +96,29 @@
 
                     <ul class="product-specs">
                         <li><strong>Material:</strong> 96% cotton, 4% elastane</li>
-                        <li><strong>Colours &amp; sizes:</strong> Deep Violet (40–43) · Light Blue (36–39)</li>
+                        <li><strong>Colours & sizes:</strong> Deep Violet (40–43) · Light Blue (36–39)</li>
                         <li><strong>Pickup in Innsbruck:</strong> Free at Kaiserjägerstraße 42 - top 3</li>
                     </ul>
 
-                    <!-- Variant Selector -->
                     <div class="variant-group">
-                        <span class="variant-label">1. Choose Colour &amp; Size</span>
+                        <span class="variant-label">1. Choose Option</span>
                         <div class="variant-options" id="variantOptions">
-                            <button type="button" class="variant-btn active" data-variant="violet" data-label="Deep Violet (40–43)" data-img="../img/pages/shop/socks-violet-front.png">
+                            <button type="button" class="variant-btn active" data-variant="violet" data-label="Deep Violet (40–43)" data-price="€12" data-stripe="https://buy.stripe.com/fZu00j5nieAz9WD8Q128803" data-img="../img/pages/shop/socks-violet-front.png">
                                 <span class="color-swatch" style="background: #3b28cc;"></span>
                                 Deep Violet (40–43)
                             </button>
-                            <button type="button" class="variant-btn" data-variant="blue" data-label="Light Blue (36–39)" data-img="../img/pages/shop/socks-blue-front.png">
+                            <button type="button" class="variant-btn" data-variant="blue" data-label="Light Blue (36–39)" data-price="€12" data-stripe="https://buy.stripe.com/8x2dR94je4ZZ1q73vH28804" data-img="../img/pages/shop/socks-blue-front.png">
                                 <span class="color-swatch" style="background: #0077b6;"></span>
                                 Light Blue (36–39)
                             </button>
                         </div>
                     </div>
 
-                    <!-- Delivery & Payment Box (Stripe Only) -->
                     <div class="delivery-box">
                         <span class="variant-label" style="margin-bottom: 10px;">2. Online payment + pick up in Innsbruck or delivery method</span>
                         <p style="font-size: 0.92rem; line-height: 1.6; color: var(--text-body); margin: 0 0 14px 0;">
-                            Selected: <strong id="stripeSelectedLabel">Deep Violet (40–43)</strong> — <strong>€12</strong><br>
-                            <strong>Ground shipping to EU-countries — €8.</strong><br>
-                            You can choose shipping (with address) or free pickup in Innsbruck (Kaiserjägerstraße 42 - top 3) directly during Stripe Checkout.
+                            Selected: <strong id="stripeSelectedLabel">Deep Violet (40–43)</strong> — <strong id="stripeSelectedPrice">€12</strong><br>
+                            <strong>Ground shipping to EU-countries — €8.</strong><br>You can choose shipping (with address) or free pickup in Innsbruck (Kaiserjägerstraße 42 - top 3) directly during Stripe Checkout.
                         </p>
                         <a id="stripeBuyBtn" href="https://buy.stripe.com/fZu00j5nieAz9WD8Q128803" target="_blank" rel="noopener" class="buy-button" style="width: 100%; text-align: center; display: block;">
                             Pay via Stripe →
@@ -131,15 +132,15 @@
                 <div class="shop-legal-grid">
                     <div class="shop-legal-item">
                         <h4>14-Day Right of Withdrawal</h4>
-                        <p>You may return unworn socks within 14 days of receiving your order. Return shipping costs are borne by the buyer unless the item arrived damaged.</p>
+                        <p>You may return unused items within 14 days of receiving your order. Return shipping costs are borne by the buyer unless the item arrived damaged.</p>
                     </div>
                     <div class="shop-legal-item">
                         <h4>Tax Notice</h4>
-                        <p>Kein USt-Ausweis, Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG). Price: €12 per pair + shipping.</p>
+                        <p>Kein USt-Ausweis, Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG). Price: €12 + shipping.</p>
                     </div>
                     <div class="shop-legal-item">
                         <h4>Direct Contact</h4>
-                        <p>Questions about sizing or group orders? Text Tamara on WhatsApp <a href="tel:+4367763027506">+43 677 63027506</a> or email <a href="mailto:mm.of.dialogue.in.tyrol@gmail.com">mm.of.dialogue.in.tyrol@gmail.com</a>.</p>
+                        <p>Questions about sizing or orders? Text Tamara on WhatsApp <a href="tel:+4367763027506">+43 677 63027506</a> or email <a href="mailto:mm.of.dialogue.in.tyrol@gmail.com">mm.of.dialogue.in.tyrol@gmail.com</a>.</p>
                     </div>
                 </div>
                 <div class="shop-legal-links">
@@ -159,81 +160,113 @@
         <button type="button" class="shop-lightbox__close" id="lightboxClose" aria-label="Close">&times;</button>
         <button type="button" class="shop-lightbox__nav shop-lightbox__nav--prev" id="lightboxPrev" aria-label="Previous photo">&#8592;</button>
         <div class="shop-lightbox__content">
-            <img class="shop-lightbox__img" id="lightboxImg" src="" alt="Dance Socks full size">
+            <img class="shop-lightbox__img" id="lightboxImg" src="" alt="Dance Socks — Contact & Solo">
         </div>
         <button type="button" class="shop-lightbox__nav shop-lightbox__nav--next" id="lightboxNext" aria-label="Next photo">&#8594;</button>
     </div>
 
     <script>
         (function () {
-            const STRIPE_PAYMENT_LINKS = {
-                violet: "https://buy.stripe.com/fZu00j5nieAz9WD8Q128803",
-                blue: "https://buy.stripe.com/8x2dR94je4ZZ1q73vH28804"
-            };
-
-            let currentVariant = "violet";
-            let currentLabel = "Deep Violet (40–43)";
-
             const mainImg = document.getElementById("mainProductImage");
+            const mainVideoContainer = document.getElementById("mainVideoContainer");
+            const mainZoomHint = document.getElementById("mainZoomHint");
             const thumbs = document.querySelectorAll(".product-thumb");
             const variantBtns = document.querySelectorAll(".variant-btn");
             const stripeSelectedLabel = document.getElementById("stripeSelectedLabel");
+            const stripeSelectedPrice = document.getElementById("stripeSelectedPrice");
+            const displayPrice = document.getElementById("productDisplayPrice");
             const stripeBuyBtn = document.getElementById("stripeBuyBtn");
 
-            function updateStripeButton() {
-                stripeSelectedLabel.textContent = currentLabel;
-                stripeBuyBtn.href = STRIPE_PAYMENT_LINKS[currentVariant];
+            let currentVariant = "violet";
+
+            function showMainImage(src) {
+                if (mainVideoContainer) {
+                    mainVideoContainer.style.display = "none";
+                    mainVideoContainer.innerHTML = "";
+                }
+                if (mainImg && src) {
+                    mainImg.src = src;
+                    mainImg.style.display = "block";
+                }
+                if (mainZoomHint) mainZoomHint.style.display = src ? "" : "none";
             }
 
-            function selectVariant(variant, label, imgSrc) {
-                currentVariant = variant;
-                currentLabel = label;
-
-                variantBtns.forEach(b => b.classList.toggle("active", b.dataset.variant === variant));
-                if (imgSrc) {
-                    mainImg.src = imgSrc;
-                    thumbs.forEach(t => t.classList.toggle("active", t.dataset.img === imgSrc));
+            function showMainVideo(kind, src) {
+                if (mainImg) mainImg.style.display = "none";
+                if (mainZoomHint) mainZoomHint.style.display = "none";
+                if (!mainVideoContainer) return;
+                mainVideoContainer.style.display = "flex";
+                if (kind === "embed") {
+                    mainVideoContainer.innerHTML = '<iframe src="' + src + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+                } else {
+                    mainVideoContainer.innerHTML = '<video src="' + src + '" controls playsinline autoplay style="width:100%; height:100%; object-fit:contain; background:#000;"></video>';
                 }
-                updateStripeButton();
+            }
+
+            function selectVariantBtn(btn) {
+                if (!btn) return;
+                currentVariant = btn.dataset.variant;
+                variantBtns.forEach(b => b.classList.toggle("active", b === btn));
+                if (stripeSelectedLabel) stripeSelectedLabel.textContent = btn.dataset.label || "";
+                if (btn.dataset.price) {
+                    if (stripeSelectedPrice) stripeSelectedPrice.textContent = btn.dataset.price;
+                    if (displayPrice) displayPrice.textContent = btn.dataset.price;
+                }
+                if (stripeBuyBtn && btn.dataset.stripe) stripeBuyBtn.href = btn.dataset.stripe;
+                if (btn.dataset.img) {
+                    showMainImage(btn.dataset.img);
+                    thumbs.forEach(t => t.classList.toggle("active", t.dataset.img === btn.dataset.img));
+                }
             }
 
             thumbs.forEach(thumb => {
                 thumb.addEventListener("click", () => {
-                    mainImg.src = thumb.dataset.img;
                     thumbs.forEach(t => t.classList.remove("active"));
                     thumb.classList.add("active");
+                    if (thumb.dataset.mediaType === "video") {
+                        showMainVideo(thumb.dataset.videoKind, thumb.dataset.videoSrc);
+                        return;
+                    }
+                    showMainImage(thumb.dataset.img);
                     const v = thumb.dataset.variant;
                     if (v && v !== currentVariant) {
-                        const btn = document.querySelector(`.variant-btn[data-variant="${v}"]`);
+                        const btn = document.querySelector('.variant-btn[data-variant="' + v + '"]');
                         if (btn) {
                             currentVariant = v;
-                            currentLabel = btn.dataset.label;
-                            variantBtns.forEach(b => b.classList.toggle("active", b.dataset.variant === v));
-                            updateStripeButton();
+                            variantBtns.forEach(b => b.classList.toggle("active", b === btn));
+                            if (stripeSelectedLabel) stripeSelectedLabel.textContent = btn.dataset.label || "";
+                            if (btn.dataset.price) {
+                                if (stripeSelectedPrice) stripeSelectedPrice.textContent = btn.dataset.price;
+                                if (displayPrice) displayPrice.textContent = btn.dataset.price;
+                            }
+                            if (stripeBuyBtn && btn.dataset.stripe) stripeBuyBtn.href = btn.dataset.stripe;
                         }
                     }
                 });
             });
 
             variantBtns.forEach(btn => {
-                btn.addEventListener("click", () => {
-                    selectVariant(btn.dataset.variant, btn.dataset.label, btn.dataset.img);
-                });
+                btn.addEventListener("click", () => selectVariantBtn(btn));
             });
 
-            updateStripeButton();
+            // Auto-activate first video if there are no photos
+            if (!mainImg.getAttribute("src")) {
+                const firstVideoThumb = document.querySelector('.product-thumb[data-media-type="video"]');
+                if (firstVideoThumb) firstVideoThumb.click();
+            }
 
             // Lightbox for full-size photo view
             const lightbox = document.getElementById("shopLightbox");
             const lightboxImg = document.getElementById("lightboxImg");
             const mainTrigger = document.getElementById("mainImageTrigger");
-            const galleryImages = Array.from(thumbs).map(t => ({
+            const galleryImages = Array.from(document.querySelectorAll('.product-thumb[data-media-type="image"]')).map(t => ({
                 src: t.dataset.img,
-                alt: t.querySelector("img").alt
+                alt: t.querySelector("img") ? t.querySelector("img").alt : "Dance Socks — Contact & Solo"
             }));
             let lightboxIndex = 0;
 
             function openLightbox(src) {
+                if (!galleryImages.length) return;
                 const idx = galleryImages.findIndex(item => item.src === src);
                 lightboxIndex = idx >= 0 ? idx : 0;
                 lightboxImg.src = galleryImages[lightboxIndex].src;
@@ -250,29 +283,36 @@
             }
 
             function stepLightbox(delta) {
+                if (!galleryImages.length) return;
                 lightboxIndex = (lightboxIndex + delta + galleryImages.length) % galleryImages.length;
                 lightboxImg.src = galleryImages[lightboxIndex].src;
                 lightboxImg.alt = galleryImages[lightboxIndex].alt;
             }
 
-            mainTrigger.addEventListener("click", () => openLightbox(mainImg.getAttribute("src")));
-            mainTrigger.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
+            if (mainTrigger) {
+                mainTrigger.addEventListener("click", () => {
+                    if (mainVideoContainer && mainVideoContainer.style.display !== "none") return;
                     openLightbox(mainImg.getAttribute("src"));
-                }
-            });
+                });
+                mainTrigger.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        if (mainVideoContainer && mainVideoContainer.style.display !== "none") return;
+                        e.preventDefault();
+                        openLightbox(mainImg.getAttribute("src"));
+                    }
+                });
+            }
 
-            document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-            document.getElementById("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
-            document.getElementById("lightboxNext").addEventListener("click", () => stepLightbox(1));
+            document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
+            document.getElementById("lightboxPrev")?.addEventListener("click", () => stepLightbox(-1));
+            document.getElementById("lightboxNext")?.addEventListener("click", () => stepLightbox(1));
 
-            lightbox.addEventListener("click", (e) => {
+            lightbox?.addEventListener("click", (e) => {
                 if (e.target === lightbox) closeLightbox();
             });
 
             document.addEventListener("keydown", (e) => {
-                if (!lightbox.classList.contains("active")) return;
+                if (!lightbox || !lightbox.classList.contains("active")) return;
                 if (e.key === "Escape") closeLightbox();
                 if (e.key === "ArrowLeft") stepLightbox(-1);
                 if (e.key === "ArrowRight") stepLightbox(1);
