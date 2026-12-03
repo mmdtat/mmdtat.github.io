@@ -4676,12 +4676,22 @@ if (gitPushBtn) {
             const newsHtml = window.MMDTTemplates.generateNewsPage(newsData);
             const partnersHtml = window.MMDTTemplates.generatePartnersPage(partnersData);
             const membershipHtml = window.MMDTTemplates.generateMembershipPage(membershipData);
+            const merchHtml = window.MMDTTemplates.generateMerchCatalogHtml(shopData);
+
+            const shopProductFiles = (shopData.products || []).map(p => {
+                const slug = (p.slug || p.id || 'product').replace(/\.html$/i, '');
+                return {
+                    path: `pages/${slug}.html`,
+                    content: window.MMDTTemplates.generateProductDetailHtml(p)
+                };
+            });
 
             const explicitPaths = new Set([
                 'data/events.json', 'data/classes.json', 'data/news.json', 'data/settings.json',
-                'data/projects.json', 'data/festivals.json', 'data/partners.json', 'data/membership.json',
+                'data/projects.json', 'data/festivals.json', 'data/partners.json', 'data/membership.json', 'data/shop.json',
                 'pages/events.html', 'pages/classes.html', 'pages/projects.html', 'pages/festival.html',
-                'pages/news.html', 'pages/partners.html', 'pages/membership.html'
+                'pages/news.html', 'pages/partners.html', 'pages/membership.html', 'pages/merch.html',
+                ...shopProductFiles.map(f => f.path)
             ]);
             const extraBlobs = pendingImageBlobs.filter(b => !explicitPaths.has(b.path));
 
@@ -4694,6 +4704,7 @@ if (gitPushBtn) {
                 { path: 'data/festivals.json', content: JSON.stringify(festivalsData, null, 2) },
                 { path: 'data/partners.json', content: JSON.stringify(partnersData, null, 2) },
                 { path: 'data/membership.json', content: JSON.stringify(membershipData, null, 2) },
+                { path: 'data/shop.json', content: JSON.stringify(shopData, null, 2) },
                 { path: 'pages/events.html', content: eventsHtml },
                 { path: 'pages/classes.html', content: classesHtml },
                 { path: 'pages/projects.html', content: projectsHtml },
@@ -4701,6 +4712,8 @@ if (gitPushBtn) {
                 { path: 'pages/news.html', content: newsHtml },
                 { path: 'pages/partners.html', content: partnersHtml },
                 { path: 'pages/membership.html', content: membershipHtml },
+                { path: 'pages/merch.html', content: merchHtml },
+                ...shopProductFiles,
                 ...extraBlobs
             ];
 
@@ -5179,18 +5192,18 @@ function openEditShopProduct(idx) {
 
 async function syncShopFiles(updatedProduct = null) {
     await apiSave('shop', shopData);
-    if (window.MMDTGenerator) {
-        const merchHtml = window.MMDTGenerator.generateMerchCatalogHtml(shopData);
+    if (window.MMDTTemplates && window.MMDTTemplates.generateMerchCatalogHtml) {
+        const merchHtml = window.MMDTTemplates.generateMerchCatalogHtml(shopData);
         await saveGeneratedFile('pages/merch.html', merchHtml);
 
         if (updatedProduct) {
             const slug = (updatedProduct.slug || updatedProduct.id || 'product').replace(/\.html$/i, '');
-            const detailHtml = window.MMDTGenerator.generateProductDetailHtml(updatedProduct);
+            const detailHtml = window.MMDTTemplates.generateProductDetailHtml(updatedProduct);
             await saveGeneratedFile(`pages/${slug}.html`, detailHtml);
         } else {
             for (const p of (shopData.products || [])) {
                 const slug = (p.slug || p.id || 'product').replace(/\.html$/i, '');
-                const detailHtml = window.MMDTGenerator.generateProductDetailHtml(p);
+                const detailHtml = window.MMDTTemplates.generateProductDetailHtml(p);
                 await saveGeneratedFile(`pages/${slug}.html`, detailHtml);
             }
         }
